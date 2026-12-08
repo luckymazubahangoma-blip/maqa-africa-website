@@ -477,3 +477,29 @@ html{scroll-behavior:auto}
     transform: none !important;
   }
 }
+
+
+/* Emergency homepage content safeguard: never hide section copy or data visualisations. */
+body.home-page main [data-reveal],
+body.home-page main [data-reveal] > *,
+body.home-page main .regulation-fact,
+body.home-page main .quota-chart,
+body.home-page main .quota-column,
+body.home-page main .quota-number,
+body.home-page main .quota-period,
+body.home-page main .spend-stat,
+body.home-page main .kitwe-bar-row,
+body.home-page main .section-heading,
+body.home-page main .faq-list details {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.home-page main .quota-bar {
+  transform: scaleY(1) !important;
+}
+body.home-page main .spend-fill {
+  transform: scaleX(1) !important;
+}
+body.home-page main .kitwe-bar-track span {
+  transform: scaleX(1) !important;
+}
