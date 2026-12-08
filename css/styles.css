@@ -367,3 +367,20 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .faq-list details>p,.faq-list summary span:after{transition:none !important}
 }
+
+
+/* Keep FAQ answers governed by the native details state; JS animates height. */
+.faq-list details>p{
+  max-height:none !important;
+  overflow:visible;
+  opacity:1;
+  transform:none;
+  padding-top:0;
+  padding-bottom:22px;
+  transition:none !important;
+}
+.faq-list details:not([open])>p{display:none}
+.faq-list details[open]>p{display:block}
+@media(prefers-reduced-motion:reduce){
+  .faq-list details>p{transition:none !important}
+}
