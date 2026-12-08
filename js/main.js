@@ -212,11 +212,13 @@
         const finish = event => {
           if (event && event.propertyName !== "max-height") return;
           answer.removeEventListener("transitionend", finish);
+          details._faqFinish = null;
           details.open = false;
           details.classList.remove("is-closing");
           answer.style.setProperty("--faq-answer-height", "0px");
           setExpanded(details, false);
         };
+        details._faqFinish = finish;
         answer.addEventListener("transitionend", finish);
         requestAnimationFrame(() => answer.style.setProperty("--faq-answer-height", "0px"));
       }
@@ -230,12 +232,16 @@
         }
         details.open = true;
         details.classList.remove("is-closing");
+        if (details._faqFinish) {
+          answer.removeEventListener("transitionend", details._faqFinish);
+          details._faqFinish = null;
+        }
         setExpanded(details, true);
         answer.style.setProperty("--faq-answer-height", "0px");
         void answer.offsetHeight;
         requestAnimationFrame(() => {
           const height = answer.scrollHeight;
-          answer.style.setProperty("--faq-answer-height", (reducedMotion ? height : height) + "px");
+          answer.style.setProperty("--faq-answer-height", height + "px");
         });
       }
 
