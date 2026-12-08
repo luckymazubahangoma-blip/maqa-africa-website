@@ -10,19 +10,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
-  <link rel="stylesheet" href="css/styles.css?v=about-page-20261208">
+  <link rel="stylesheet" href="css/styles.css?v=about-page-20261208b">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
-  <script defer src="js/main.js?v=about-page-20261208"></script>
+  <script defer src="js/main.js?v=about-page-20261208b"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
-    "@type":"AboutPage",
-    "name":"About MAQA Africa",
-    "description":"MAQA Africa is a private-sector supplier intelligence company based in Ndola, Zambia.",
-    "about":{"@type":"Organization","name":"MAQA Africa","address":{"@type":"PostalAddress","addressLocality":"Ndola","addressCountry":"ZM"},"areaServed":["Copperbelt","North-Western Province","Zambia"]}
+    "@graph":[
+      {"@type":"AboutPage","name":"About MAQA Africa","description":"MAQA Africa is a private-sector supplier intelligence company based in Ndola, Zambia.","about":{"@type":"Organization","name":"MAQA Africa","address":{"@type":"PostalAddress","addressLocality":"Ndola","addressCountry":"ZM"},"areaServed":["Copperbelt","North-Western Province","Zambia"]}},
+      {"@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Who runs MAQA Africa?","acceptedAnswer":{"@type":"Answer","text":"MAQA Africa was founded by Ephraim Mufaya and is based in Ndola, Zambia."}},
+        {"@type":"Question","name":"Where does MAQA Africa operate?","acceptedAnswer":{"@type":"Answer","text":"Its initial focus is the Copperbelt and North-Western Province of Zambia."}},
+        {"@type":"Question","name":"Is MAQA Africa connected to the government?","acceptedAnswer":{"@type":"Answer","text":"No. MAQA Africa is a private-sector business. LOCAS is the government system for local content compliance reporting; MAQA Africa complements it commercially."}},
+        {"@type":"Question","name":"Does MAQA Africa guarantee contracts?","acceptedAnswer":{"@type":"Answer","text":"No. MAQA Africa helps suppliers become visible, verified and better prepared, and may connect them with relevant buyer demand. A contract decision remains with the buyer."}}
+      ]}
+    ]
   }
   </script>
   <link rel="preload" as="image" href="images/hero.png" fetchpriority="high">
@@ -36,7 +41,7 @@
         <p class="eyebrow eyebrow-light" data-reveal><span class="eyebrow-line"></span> About MAQA Africa</p>
         <h1 data-reveal>A private-sector answer to <span>Zambia’s local content rules.</span></h1>
         <p data-reveal>We help mines find capable local suppliers, and help Zambian businesses become ready to win mining contracts.</p>
-        <div class="about-hero-meta" data-reveal><span>INDEPENDENT SUPPLIER INTELLIGENCE</span><i></i><span>ROOTED IN ZAMBIA</span></div>
+        <div class="about-hero-meta" data-reveal><span>EVIDENCE-LED SUPPLIER INTELLIGENCE</span><i></i><span>ROOTED IN ZAMBIA</span></div>
       </div>
     </section>
 
@@ -58,7 +63,7 @@
       <div class="container">
         <div class="section-heading" data-reveal>
           <div><p class="eyebrow">Why we exist</p><h2>A gap between local ambition<br>and procurement reality.</h2></div>
-          <p>Buyers need evidence of price, quality, delivery and reliability. Suppliers need clearer information, stronger readiness and access to the right conversations.</p>
+          <p>Buyers need evidence of price, quality, delivery and reliability. Suppliers need clearer information, stronger readiness and access to the right conversations. MAQA Africa was conceived to close that information and readiness gap.</p>
         </div>
         <div class="about-gap-grid">
           <article class="about-gap-side" data-reveal>
@@ -69,7 +74,7 @@
           <article class="about-gap-side" data-reveal>
             <span class="about-index">02 / FOR LOCAL BUSINESSES</span>
             <h3>Wanting to supply is not the same as being ready.</h3>
-            <p>Many local businesses have not supplied a mine before. They may need stronger documentation, working capital, connections or a clearer understanding of buyer expectations.</p>
+            <p>Many local businesses have not supplied a mine before. The most common barrier identified in the Kitwe survey was a lack of connections, and businesses may also need stronger documentation, working capital or a clearer understanding of buyer expectations.</p>
           </article>
         </div>
         <div class="about-research" data-reveal>
@@ -80,20 +85,6 @@
             <div><strong>0.95%</strong><span>supplied a mine regularly</span></div>
           </div>
           <p class="about-research-note">These figures describe the surveyed firms in Kitwe; they are not national statistics. Source: International Growth Centre (IGC), 2025.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-pad about-story section-soft">
-      <div class="container split-layout">
-        <div data-reveal>
-          <p class="eyebrow">Why MAQA Africa exists</p>
-          <h2>Local ambition needs a clearer route into the supply chain.</h2>
-        </div>
-        <div class="rich-copy" data-reveal>
-          <p>Mines make procurement decisions around price, quality, on-time delivery and reliability. Yet information about local suppliers is often spread across vendor portals, chambers and business associations. Buyers can find it difficult to establish which businesses have the capability and ownership they need.</p>
-          <p>For local businesses, the challenge is different. Many have never supplied a mine, and the most common barrier identified in the Kitwe survey was a lack of connections. Businesses may also need to strengthen documentation, capability, safety or capacity before they are ready to compete.</p>
-          <p>MAQA Africa was conceived to close that information and readiness gap: make supplier capability easier to understand, make gaps easier to address, and make relevant buyer-supplier connections easier to build.</p>
         </div>
       </div>
     </section>
@@ -119,7 +110,7 @@
         <div class="about-integrity-list">
           <article data-reveal><span>01</span><div><h3>No paying for a better score</h3><p>Suppliers cannot buy a higher assessment result. Payment does not change the score.</p></div></article>
           <article data-reveal><span>02</span><div><h3>Buyer-sponsored assessments wherever possible</h3><p>Assessments are intended to be sponsored by the buyers who need reliable supplier information wherever practical.</p></div></article>
-          <article data-reveal><span>03</span><div><h3>A published method for each category</h3><p>Suppliers are scored against a written method for their category, rather than an undisclosed or shifting standard.</p></div></article>
+          <article data-reveal><span>03</span><div><h3>A written method for each category</h3><p>Suppliers are scored against a written method for their category, rather than an undisclosed or shifting standard.</p></div></article>
           <article data-reveal><span>04</span><div><h3>Evidence checked at source</h3><p>Checks include company registration and ownership information through PACRA, tax standing through ZRA, social security records through NAPSA, and site visits for key claims.</p></div></article>
           <article data-reveal><span>05</span><div><h3>Scores have a review life</h3><p>Assessment scores expire after 12 months and require review, so buyers are not relying indefinitely on old information.</p></div></article>
           <article data-reveal><span>06</span><div><h3>Declared conflicts of interest</h3><p>Potential conflicts are identified and disclosed as part of the integrity framework.</p></div></article>
@@ -136,7 +127,7 @@
         <div class="about-values">
           <article data-reveal><span>01</span><div><h3>Evidence over claims</h3><p>Documents are checked at source and ownership is verified.</p></div></article>
           <article data-reveal><span>02</span><div><h3>No paying for a better score</h3><p>Assessments cannot be bought. Payment does not change the method or outcome.</p></div></article>
-          <article data-reveal><span>03</span><div><h3>Open methods</h3><p>The scoring method for each supplier category is published and applied consistently.</p></div></article>
+          <article data-reveal><span>03</span><div><h3>Open methods</h3><p>The scoring method for each supplier category is set out in writing and applied consistently.</p></div></article>
           <article data-reveal><span>04</span><div><h3>Local presence</h3><p>Our initial focus is on citizen-owned businesses in the Copperbelt and North-Western Province.</p></div></article>
           <article data-reveal><span>05</span><div><h3>Honest limits</h3><p>A MAQA Africa assessment is a commercial opinion—not a government certification or guarantee of a contract.</p></div></article>
         </div>
@@ -150,7 +141,7 @@
           <h2>Supplier information deserves responsible handling.</h2>
         </div>
         <div class="rich-copy" data-reveal>
-          <p>MAQA Africa's governance framework includes a written conflict-of-interest policy, a published assessment method and data-protection terms for supplier information.</p>
+          <p>MAQA Africa’s governance framework is being put in place and will include a written conflict-of-interest policy, a documented assessment method and data-protection terms for supplier information.</p>
           <p>Supplier records can contain commercially sensitive documents and ownership information. Our approach is to collect and verify information for a defined supplier-intelligence purpose, distinguish evidence from assumptions, and handle supplier information under the applicable data-protection terms.</p>
           <p>Our assessments remain commercial opinions based on evidence. They are not government certifications, statutory approvals or guarantees of contracts.</p>
         </div>
@@ -165,7 +156,6 @@
           <h2>Ephraim Mufaya</h2>
           <p class="about-founder-role">Founder, MAQA Africa</p>
           <p>MAQA Africa was founded by Ephraim Mufaya and is based in Ndola, Zambia. The business was conceived around a practical challenge in the mining supply chain: helping buyers identify capable local suppliers while helping those suppliers become more prepared to meet procurement requirements.</p>
-          <p class="about-founder-note">A fuller professional biography and approved founder photograph will be added when supplied and confirmed.</p>
         </div>
       </div>
     </section>
