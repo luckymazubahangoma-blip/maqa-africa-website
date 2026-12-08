@@ -122,12 +122,46 @@
         if (feedback) feedback.textContent = "Preview only: your information has not been sent or stored. The secure submission service will be connected before launch.";
       });
     });
-    document.querySelectorAll(".faq-list details").forEach(detail => {
-      detail.addEventListener("toggle", () => {
-        if (!detail.open) return;
-        document.querySelectorAll(".faq-list details[open]").forEach(other => {
-          if (other !== detail) other.open = false;
+    const faqItems = document.querySelectorAll(".faq-list details");
+    const closeFaq = detail => {
+      if (!detail.open || detail.dataset.animating === "close") return;
+      const answer = detail.querySelector("summary + p");
+      if (!answer) { detail.open = false; return; }
+      detail.dataset.animating = "close";
+      answer.style.maxHeight = answer.scrollHeight + "px";
+      requestAnimationFrame(() => { answer.style.maxHeight = "0px"; });
+      const finish = event => {
+        if (event.propertyName !== "max-height") return;
+        answer.removeEventListener("transitionend", finish);
+        detail.open = false;
+        delete detail.dataset.animating;
+      };
+      answer.addEventListener("transitionend", finish);
+    };
+    faqItems.forEach(detail => {
+      const summary = detail.querySelector("summary");
+      const answer = summary?.nextElementSibling;
+      if (!summary || !answer) return;
+      answer.style.maxHeight = "0px";
+      summary.addEventListener("click", event => {
+        event.preventDefault();
+        if (detail.open) { closeFaq(detail); return; }
+        faqItems.forEach(other => { if (other !== detail) closeFaq(other); });
+        detail.open = true;
+        detail.dataset.animating = "open";
+        answer.style.maxHeight = "0px";
+        requestAnimationFrame(() => {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          answer.style.opacity = "1";
+          answer.style.transform = "translateY(0)";
         });
+        const finish = event => {
+          if (event.propertyName !== "max-height") return;
+          answer.removeEventListener("transitionend", finish);
+          answer.style.maxHeight = "none";
+          delete detail.dataset.animating;
+        };
+        answer.addEventListener("transitionend", finish);
       });
     });
   }
