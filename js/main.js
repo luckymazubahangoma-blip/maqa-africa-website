@@ -1,4 +1,7 @@
 (() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenis = null;
+
   async function loadComponents() {
     const slots = [...document.querySelectorAll("[data-include]")];
     await Promise.all(slots.map(async slot => {
@@ -16,6 +19,7 @@
     setCurrentPage();
     renderIcons();
   }
+
   function setupNavigation() {
     const toggle = document.querySelector(".menu-toggle");
     const nav = document.querySelector(".primary-nav");
@@ -35,13 +39,76 @@
     document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
     window.addEventListener("resize", () => { if (window.innerWidth > 720) close(); });
   }
+
   function setCurrentPage() {
     const current = location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".primary-nav a").forEach(link => {
       if (link.getAttribute("href") === current) link.setAttribute("aria-current", "page");
     });
   }
-  function renderIcons() { if (window.lucide) window.lucide.createIcons(); }
+
+  function renderIcons() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function setupSmoothScroll() {
+    if (reducedMotion || !window.Lenis || !window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      touchMultiplier: 1.15,
+      wheelMultiplier: 0.9
+    });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", event => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target || !lenis) return;
+        event.preventDefault();
+        lenis.scrollTo(target, { offset: -24 });
+      });
+    });
+  }
+
+  function setupMotion() {
+    const revealItems = [...document.querySelectorAll("[data-reveal]")];
+    if (!window.gsap || !window.ScrollTrigger || reducedMotion) {
+      revealItems.forEach(item => item.classList.add("is-revealed"));
+      return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from(".home-hero .eyebrow", { y: 18, autoAlpha: 0, duration: .7, ease: "power3.out", delay: .12 });
+    gsap.from(".home-hero h1", { y: 42, autoAlpha: 0, duration: 1, ease: "power3.out", delay: .22 });
+    gsap.from(".home-hero .hero-copy, .home-hero .hero-actions, .home-hero .hero-proof", {
+      y: 22, autoAlpha: 0, duration: .8, stagger: .13, ease: "power2.out", delay: .45
+    });
+    revealItems.forEach((item, index) => {
+      gsap.fromTo(item,
+        { y: 26, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: .75, ease: "power2.out",
+          scrollTrigger: { trigger: item, start: "top 88%", once: true },
+          delay: Math.min((index % 3) * .06, .12)
+        }
+      );
+    });
+    gsap.fromTo(".quota-bar", { scaleY: 0 }, {
+      scaleY: 1, duration: 1.1, stagger: .12, ease: "power3.out",
+      scrollTrigger: { trigger: ".quota-chart", start: "top 78%", once: true }
+    });
+    gsap.to(".spend-fill", {
+      scaleX: 1, duration: 1.2, stagger: .2, ease: "power3.out",
+      scrollTrigger: { trigger: ".spend-graphic", start: "top 78%", once: true }
+    });
+    gsap.to(".hero-orbit-one", {
+      rotation: 24, y: 45, ease: "none",
+      scrollTrigger: { trigger: ".home-hero", start: "top top", end: "bottom top", scrub: 1 }
+    });
+    ScrollTrigger.refresh();
+  }
+
   function setupInteractions() {
     document.querySelectorAll("[data-year]").forEach(node => node.textContent = new Date().getFullYear());
     document.querySelectorAll("[data-preview-form]").forEach(form => {
@@ -51,14 +118,21 @@
         if (feedback) feedback.textContent = "Preview only: your information has not been sent or stored. The secure submission service will be connected before launch.";
       });
     });
-    const targets = document.querySelectorAll(".process-item,.audience-card,.service-card,.journey-item,.principle-grid article");
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      targets.forEach(node => node.classList.add("js-reveal"));
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
-      }), { threshold: 0.12 });
-      targets.forEach(node => observer.observe(node));
-    }
+    document.querySelectorAll(".faq-list details").forEach(detail => {
+      detail.addEventListener("toggle", () => {
+        if (!detail.open) return;
+        document.querySelectorAll(".faq-list details[open]").forEach(other => {
+          if (other !== detail) other.open = false;
+        });
+      });
+    });
   }
-  document.addEventListener("DOMContentLoaded", async () => { await loadComponents(); setupInteractions(); renderIcons(); });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    await loadComponents();
+    setupInteractions();
+    setupSmoothScroll();
+    setupMotion();
+    renderIcons();
+  });
 })();
