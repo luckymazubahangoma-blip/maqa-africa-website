@@ -21,6 +21,21 @@ Public-facing website for MAQA Africa, a supplier intelligence business serving 
 ## Technology
 Semantic HTML5, CSS3 and vanilla JavaScript. Lucide icons and Google Fonts are loaded from their public CDNs. The implementation avoids a front-end framework.
 
+## Public preview
+
+The live GitHub Pages site is available at:
+
+https://luckymazubahangoma-blip.github.io/maqa-africa-website/
+
+Direct page links:
+- https://luckymazubahangoma-blip.github.io/maqa-africa-website/about.html
+- https://luckymazubahangoma-blip.github.io/maqa-africa-website/for-mines-and-contractors.html
+- https://luckymazubahangoma-blip.github.io/maqa-africa-website/for-suppliers.html
+- https://luckymazubahangoma-blip.github.io/maqa-africa-website/how-it-works.html
+- https://luckymazubahangoma-blip.github.io/maqa-africa-website/contact.html
+
+The repository is public. Search engines and AI crawlers are permitted by `robots.txt`; the sitemap lists the live GitHub Pages URLs.
+
 ## Local preview
 Because the navbar and footer are loaded with fetch, run the repository through a local static server rather than opening the HTML file directly. For example, use VS Code Live Server.
 
@@ -28,7 +43,6 @@ Because the navbar and footer are loaded with fetch, run the repository through 
 - Contact and supplier registration forms are currently preview-only. They do not send or store submissions. Connect them to a secure form-processing service/backend before launch.
 - Confirm public contact details, legal company details, founder biography, privacy policy and official logo source with MAQA Africa.
 - Verify legal/regulatory statements against current primary sources before publishing.
-- Replace the example domain in `robots.txt` and `sitemap.xml` with the approved production domain.
 - Review all page copy and visual design with the client before launch.
 
 See `docs/launch-checklist.md` for the complete launch checklist.
