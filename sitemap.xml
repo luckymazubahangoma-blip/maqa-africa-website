@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace the example domain with the approved production domain before launch. -->
+  <url><loc>https://maqa-africa.example/</loc></url>
+  <url><loc>https://maqa-africa.example/about.html</loc></url>
+  <url><loc>https://maqa-africa.example/for-mines-and-contractors.html</loc></url>
+  <url><loc>https://maqa-africa.example/for-suppliers.html</loc></url>
+  <url><loc>https://maqa-africa.example/how-it-works.html</loc></url>
+  <url><loc>https://maqa-africa.example/contact.html</loc></url>
+</urlset>
