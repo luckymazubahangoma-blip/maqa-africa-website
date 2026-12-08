@@ -84,7 +84,7 @@ html{scroll-behavior:auto}
 .spend-row-head strong{font:800 18px var(--display);color:#a9653e;white-space:nowrap}
 .spend-track{height:15px;background:#e6e2d9;border-radius:99px;overflow:hidden}
 .spend-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#a9653e,#d99b6d);transform:scaleX(0);transform-origin:left}
-.spend-fill-wide{width:100%}.spend-fill-short{width:33.333%;background:#344a50}
+.spend-fill-wide{width:100%}.spend-fill-short{width:100%;background:#344a50}
 .spend-scale{display:flex;justify-content:space-between;color:#8b9291;font-size:9px}
 .spend-graphic .chart-source{color:#8b9291}
 .services-section{background:#eeece6}
