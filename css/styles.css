@@ -316,3 +316,24 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .home-hero .hero-method,.home-hero .hero-capabilities{animation:none}
 }
+
+
+/* FAQ answers: measured height transition for a calm, controlled reveal */
+.faq-list details>p{
+  max-height:0;overflow:hidden;opacity:0;
+  transform:translateY(-6px);
+  padding-top:0;padding-bottom:0;
+  transition:max-height .55s cubic-bezier(.22,1,.36,1),
+    opacity .35s ease,transform .45s ease,padding .35s ease;
+  will-change:max-height,opacity;
+}
+.faq-list details[open]>p{
+  opacity:1;transform:translateY(0);
+  padding-bottom:22px;
+}
+.faq-list summary{cursor:pointer}
+.faq-list summary span{transition:transform .35s ease}
+.faq-list details[open] summary span{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){
+  .faq-list details>p,.faq-list summary span{transition:none}
+}
