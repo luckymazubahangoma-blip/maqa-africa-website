@@ -6,6 +6,7 @@ if (menuButton && navigation) {
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-label", "Open navigation");
     navigation.classList.remove("is-open");
+    document.body.classList.remove("menu-open");
   };
 
   menuButton.addEventListener("click", () => {
@@ -13,6 +14,7 @@ if (menuButton && navigation) {
     menuButton.setAttribute("aria-expanded", String(!isOpen));
     menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
     navigation.classList.toggle("is-open", !isOpen);
+    document.body.classList.toggle("menu-open", !isOpen);
   });
 
   navigation.querySelectorAll("a").forEach((link) => {
