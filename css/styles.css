@@ -420,7 +420,7 @@ html{scroll-behavior:auto}
 
 /* Fail-safe content visibility: animation is an enhancement, never a content dependency. */
 [data-reveal]{
-  opacity:1 !important;
-  transform:none !important;
-  visibility:visible !important;
+  opacity:1;
+  transform:none;
+  visibility:visible;
 }
