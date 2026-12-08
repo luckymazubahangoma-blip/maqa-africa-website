@@ -114,6 +114,7 @@ h1,h2,h3,p{margin-top:0}
 to{transform:scale(1.08) translate3d(-1.2%,1%,0)}}
 60%{transform:translateY(10px);opacity:.25}}
 @media(max-width:900px){
+ body.menu-open{overflow:hidden}
  .site-header{padding:14px 4%}
  .nav-shell{min-height:60px;padding:7px 9px 7px 13px;border-radius:16px}
  .brand-logo{width:126px;height:43px}
