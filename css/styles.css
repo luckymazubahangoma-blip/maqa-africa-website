@@ -263,3 +263,56 @@ html{scroll-behavior:auto}
   .audience-marquee-group{flex-wrap:wrap;gap:10px;padding:0}
   .audience-marquee-group[aria-hidden="true"]{display:none}
 }
+
+
+/* Homepage hero service preview */
+.home-hero .hero-method{
+  display:flex;align-items:center;gap:10px;
+  color:#e4a879;font-size:10px;font-weight:700;
+  letter-spacing:.2em;margin:0 0 20px;
+}
+.home-hero .hero-method span{color:#ffffff70}
+.home-hero .hero-capabilities{
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  max-width:760px;margin:25px 0 0;
+  color:#ffffffa6;font-size:9px;font-weight:600;letter-spacing:.13em;line-height:1.8;
+}
+.home-hero .hero-capabilities i{
+  width:3px;height:3px;border-radius:50%;background:#e4a879;flex:0 0 3px;
+}
+.spend-graphic{
+  display:grid;grid-template-columns:1fr 1fr;gap:0 30px;
+  padding:32px 0 24px;
+}
+.spend-stat{min-width:0;padding:8px 0 22px}
+.spend-stat-secondary{border-left:1px solid var(--line);padding-left:30px}
+.spend-stat-label{
+  display:block;min-height:32px;color:#687277;font-size:11px;
+  font-weight:600;line-height:1.45;letter-spacing:.02em;
+}
+.spend-stat>strong{
+  display:block;margin:10px 0 9px;color:#a9653e;
+  font:800 clamp(36px,4.2vw,58px)/1 var(--display);
+  letter-spacing:-.065em;white-space:nowrap;
+}
+.spend-stat-secondary>strong{color:#344a50}
+.spend-stat>strong span{font-size:.48em;letter-spacing:-.02em;margin-left:3px}
+.spend-stat>p{max-width:260px;margin:0;color:#687277;font-size:11px;line-height:1.55}
+.spend-caveat{
+  grid-column:1/-1;margin:4px 0 0;padding:13px 15px;
+  border-left:2px solid #c78350;background:#eeece6;
+  color:#626d70;font-size:10px;line-height:1.55;
+}
+.spend-graphic .chart-source{grid-column:1/-1;margin-top:17px;color:#8b9291}
+@media(max-width:600px){
+  .home-hero .hero-method{font-size:9px;gap:7px;letter-spacing:.16em}
+  .home-hero .hero-capabilities{font-size:8px;gap:7px;margin-top:20px}
+  .spend-graphic{grid-template-columns:1fr;gap:18px;padding:26px 0 20px}
+  .spend-stat{padding:0 0 18px}
+  .spend-stat-secondary{border-left:0;border-top:1px solid var(--line);padding:18px 0}
+  .spend-stat-label{min-height:0}
+  .spend-stat>strong{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-hero .hero-method,.home-hero .hero-capabilities{animation:none}
+}
