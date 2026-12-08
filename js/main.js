@@ -80,8 +80,8 @@
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
-    gsap.from(".home-hero .eyebrow", { y: 18, autoAlpha: 0, duration: .7, ease: "power3.out", delay: .12 });
-    gsap.from(".home-hero h1", { y: 42, autoAlpha: 0, duration: 1, ease: "power3.out", delay: .22 });
+    gsap.from(".home-hero .eyebrow, .home-hero .hero-method", { y: 18, autoAlpha: 0, duration: .7, stagger: .1, ease: "power3.out", delay: .12 });
+    gsap.from(".home-hero h1", { y: 42, autoAlpha: 0, duration: 1, ease: "power3.out", delay: .32 });
     gsap.from(".home-hero .hero-copy, .home-hero .hero-actions, .home-hero .hero-proof", {
       y: 22, autoAlpha: 0, duration: .8, stagger: .13, ease: "power2.out", delay: .45
     });
@@ -98,8 +98,8 @@
       scaleY: 1, duration: 1.1, stagger: .12, ease: "power3.out",
       scrollTrigger: { trigger: ".quota-chart", start: "top 78%", once: true }
     });
-    gsap.to(".spend-fill", {
-      scaleX: 1, duration: 1.2, stagger: .2, ease: "power3.out",
+    gsap.from(".spend-stat", {
+      y: 20, autoAlpha: 0, duration: .85, stagger: .16, ease: "power2.out",
       scrollTrigger: { trigger: ".spend-graphic", start: "top 78%", once: true }
     });
     gsap.to(".kitwe-bar-track span", {
