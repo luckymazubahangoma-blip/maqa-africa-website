@@ -924,12 +924,6 @@ body { overflow-x: clip; }
   transform: translateY(0);
   padding: 0 28px 20px 0 !important;
 }
-.faq-list details.is-closing > p,
-.contact-faq-list details.is-closing > p {
-  max-height: 0 !important;
-  opacity: 0 !important;
-  padding-bottom: 0 !important;
-}
 .faq-list summary, .contact-faq-list summary { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
