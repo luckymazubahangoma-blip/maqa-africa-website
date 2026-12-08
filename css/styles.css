@@ -503,3 +503,51 @@ body.home-page main .spend-fill {
 body.home-page main .kitwe-bar-track span {
   transform: scaleX(1) !important;
 }
+
+
+/* FAQ: repeatable click-driven disclosure animation (native details state). */
+.home-page .faq-list details > .faq-answer {
+  display: grid !important;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    grid-template-rows 650ms cubic-bezier(.22, 1, .36, 1),
+    opacity 320ms ease,
+    transform 420ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+.home-page .faq-list details > .faq-answer > .faq-answer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.home-page .faq-list details > .faq-answer p {
+  margin: 0 !important;
+  padding: 0 38px 0 0 !important;
+  color: #657078;
+  font-size: 13px;
+  line-height: 1.85;
+  transition: padding 420ms ease !important;
+}
+.home-page .faq-list details[open] > .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+.home-page .faq-list details[open] > .faq-answer p {
+  padding: 0 38px 22px 0 !important;
+}
+.home-page .faq-list details > summary span,
+.home-page .faq-list details > summary span::after {
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1) !important;
+}
+.home-page .faq-list details[open] > summary span {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .faq-list details > .faq-answer,
+  .home-page .faq-list details > .faq-answer p,
+  .home-page .faq-list details > summary span,
+  .home-page .faq-list details > summary span::after {
+    transition: none !important;
+  }
+}
