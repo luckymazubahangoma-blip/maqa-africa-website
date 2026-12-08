@@ -1,4 +1,6 @@
 (() => {
+  "use strict";
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lenis = null;
 
@@ -8,11 +10,12 @@
       const path = slot.getAttribute("data-include");
       try {
         const response = await fetch(path);
-        if (!response.ok) throw new Error("Could not load " + path);
+        if (!response.ok) throw new Error("Could not load " + path + ": " + response.status);
         slot.innerHTML = await response.text();
       } catch (error) {
-        console.error(error);
-        slot.innerHTML = "";
+        console.error("MAQA component loading:", error);
+        // Keep the main page usable if a shared component cannot be fetched.
+        slot.hidden = true;
       }
     }));
     setupNavigation();
@@ -36,8 +39,12 @@
       nav.classList.toggle("is-open", open);
     });
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", close));
-    document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 720) close(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") close();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 720) close();
+    });
   }
 
   function setCurrentPage() {
@@ -48,91 +55,99 @@
   }
 
   function renderIcons() {
-    if (window.lucide) window.lucide.createIcons();
+    try {
+      if (window.lucide) window.lucide.createIcons();
+    } catch (error) {
+      console.warn("Lucide icons could not be rendered:", error);
+    }
   }
 
   function setupSmoothScroll() {
     if (reducedMotion || !window.Lenis || !window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.15,
-      wheelMultiplier: 0.9
-    });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(time => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener("click", event => {
-        const target = document.querySelector(link.getAttribute("href"));
-        if (!target || !lenis) return;
-        event.preventDefault();
-        lenis.scrollTo(target, { offset: -24 });
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis = new Lenis({
+        duration: 1.05,
+        smoothWheel: true,
+        touchMultiplier: 1.15,
+        wheelMultiplier: 0.9
       });
-    });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener("click", event => {
+          const href = link.getAttribute("href");
+          if (!href || href === "#") return;
+          const target = document.querySelector(href);
+          if (!target || !lenis) return;
+          event.preventDefault();
+          lenis.scrollTo(target, { offset: -24 });
+        });
+      });
+    } catch (error) {
+      console.warn("Smooth scrolling unavailable; native scrolling remains active:", error);
+      if (lenis) lenis.destroy();
+      lenis = null;
+    }
   }
 
   function setupMotion() {
-    const revealItems = [...document.querySelectorAll("[data-reveal]")].filter(item => !item.closest(".faq-section"));
-    if (!window.gsap || !window.ScrollTrigger || reducedMotion) {
-      revealItems.forEach(item => item.classList.add("is-revealed"));
-      return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.from(".home-hero .eyebrow, .home-hero .hero-method", { y: 18, autoAlpha: 0, duration: .7, stagger: .1, ease: "power3.out", delay: .12 });
-    gsap.from(".home-hero h1", { y: 42, autoAlpha: 0, duration: 1, ease: "power3.out", delay: .32 });
-    gsap.from(".home-hero .hero-copy, .home-hero .hero-actions, .home-hero .hero-proof", {
-      y: 22, autoAlpha: 0, duration: .8, stagger: .13, ease: "power2.out", delay: .45
-    });
+    // Content is visible by default. GSAP only adds a small positional movement;
+    // no animation is allowed to control opacity or visibility.
+    if (!window.gsap || !window.ScrollTrigger || reducedMotion) return;
+    try {
+      gsap.registerPlugin(ScrollTrigger);
 
-    const faqIntro = document.querySelector(".faq-section .faq-intro");
-    const faqQuestions = gsap.utils.toArray(".faq-section .faq-list details");
-    if (faqIntro && faqQuestions.length) {
-      const faqTimeline = gsap.timeline({
-        scrollTrigger: { trigger: ".faq-section", start: "top 72%", once: true }
+      gsap.from(".home-hero .eyebrow, .home-hero .hero-method", {
+        y: 14, duration: 0.65, stagger: 0.08, ease: "power3.out", delay: 0.08
       });
-      faqTimeline
-        .fromTo(faqIntro.querySelectorAll(".eyebrow, h2, > p, .text-link"),
-          { y: 24, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: .65, stagger: .12, ease: "power3.out" }
-        )
-        .fromTo(faqQuestions,
-          { x: 34, autoAlpha: 0 },
-          { x: 0, autoAlpha: 1, duration: .7, stagger: .11, ease: "power3.out" },
-          "-=.35"
-        );
+      gsap.from(".home-hero h1", {
+        y: 24, duration: 0.8, ease: "power3.out", delay: 0.16
+      });
+      gsap.from(".home-hero .hero-copy, .home-hero .hero-actions, .home-hero .hero-proof", {
+        y: 14, duration: 0.7, stagger: 0.1, ease: "power2.out", delay: 0.22
+      });
+
+      gsap.utils.toArray("[data-reveal]").forEach((item, index) => {
+        gsap.from(item, {
+          y: 16,
+          duration: 0.6,
+          ease: "power2.out",
+          delay: (index % 3) * 0.04,
+          scrollTrigger: { trigger: item, start: "top 90%", once: true }
+        });
+      });
+
+      const faqIntro = document.querySelector(".faq-section .faq-intro");
+      const faqQuestions = gsap.utils.toArray(".faq-section .faq-list details");
+      if (faqIntro) {
+        gsap.from(faqIntro.children, {
+          y: 14, duration: 0.55, stagger: 0.1, ease: "power2.out",
+          scrollTrigger: { trigger: faqIntro, start: "top 88%", once: true }
+        });
+      }
+      if (faqQuestions.length) {
+        gsap.from(faqQuestions, {
+          x: 14, duration: 0.55, stagger: 0.08, ease: "power2.out",
+          scrollTrigger: { trigger: ".faq-list", start: "top 88%", once: true }
+        });
+      }
+
+      gsap.to(".hero-orbit-one", {
+        rotation: 18, y: 28, ease: "none",
+        scrollTrigger: { trigger: ".home-hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      ScrollTrigger.refresh();
+    } catch (error) {
+      console.warn("Scroll animations unavailable; all page content remains visible:", error);
     }
-    revealItems.forEach((item, index) => {
-      gsap.fromTo(item,
-        { y: 26, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: .75, ease: "power2.out",
-          scrollTrigger: { trigger: item, start: "top 88%", once: true },
-          delay: Math.min((index % 3) * .06, .12)
-        }
-      );
-    });
-    gsap.fromTo(".quota-bar", { scaleY: 0 }, {
-      scaleY: 1, duration: 1.1, stagger: .12, ease: "power3.out",
-      scrollTrigger: { trigger: ".quota-chart", start: "top 78%", once: true }
-    });
-    gsap.from(".spend-stat", {
-      y: 20, autoAlpha: 0, duration: .85, stagger: .16, ease: "power2.out",
-      scrollTrigger: { trigger: ".spend-graphic", start: "top 78%", once: true }
-    });
-    gsap.to(".kitwe-bar-track span", {
-      scaleX: 1, duration: 1.15, stagger: .16, ease: "power3.out",
-      scrollTrigger: { trigger: ".kitwe-bars", start: "top 80%", once: true }
-    });
-    gsap.to(".hero-orbit-one", {
-      rotation: 24, y: 45, ease: "none",
-      scrollTrigger: { trigger: ".home-hero", start: "top top", end: "bottom top", scrub: 1 }
-    });
-    ScrollTrigger.refresh();
   }
 
   function setupInteractions() {
-    document.querySelectorAll("[data-year]").forEach(node => node.textContent = new Date().getFullYear());
+    document.querySelectorAll("[data-year]").forEach(node => {
+      node.textContent = new Date().getFullYear();
+    });
     document.querySelectorAll("[data-preview-form]").forEach(form => {
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -140,12 +155,15 @@
         if (feedback) feedback.textContent = "Preview only: your information has not been sent or stored. The secure submission service will be connected before launch.";
       });
     });
-    // FAQ uses native <details> behaviour; CSS handles the answer transition.
-
+    // FAQ disclosure uses native <details>/<summary>; CSS provides the visual transition.
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    await loadComponents();
+    try {
+      await loadComponents();
+    } catch (error) {
+      console.error("MAQA page initialisation:", error);
+    }
     setupInteractions();
     setupSmoothScroll();
     setupMotion();
