@@ -146,8 +146,16 @@
       const answer = detail.querySelector("summary + p");
       if (!answer) { detail.open = false; return; }
       detail.dataset.animating = "close";
+      // Start from a measured pixel height, then animate to zero on the next frame.
       answer.style.maxHeight = answer.scrollHeight + "px";
-      requestAnimationFrame(() => { answer.style.maxHeight = "0px"; });
+      answer.style.opacity = "1";
+      answer.style.transform = "translateY(0)";
+      void answer.offsetHeight;
+      requestAnimationFrame(() => {
+        answer.style.maxHeight = "0px";
+        answer.style.opacity = "0";
+        answer.style.transform = "translateY(-7px)";
+      });
       const finish = event => {
         if (event.propertyName !== "max-height") return;
         answer.removeEventListener("transitionend", finish);
@@ -161,6 +169,7 @@
       const answer = summary?.nextElementSibling;
       if (!summary || !answer) return;
       answer.style.maxHeight = "0px";
+      answer.style.opacity = "0";
       summary.addEventListener("click", event => {
         event.preventDefault();
         if (detail.open) { closeFaq(detail); return; }
@@ -168,11 +177,10 @@
         detail.open = true;
         detail.dataset.animating = "open";
         answer.style.maxHeight = "0px";
-        requestAnimationFrame(() => {
-          answer.style.maxHeight = answer.scrollHeight + "px";
-          answer.style.opacity = "1";
-          answer.style.transform = "translateY(0)";
-        });
+        answer.style.opacity = "0";
+        answer.style.transform = "translateY(-7px)";
+        // Force the closed state to paint before applying the expanded height.
+        void answer.offsetHeight;
         const finish = event => {
           if (event.propertyName !== "max-height") return;
           answer.removeEventListener("transitionend", finish);
@@ -180,6 +188,11 @@
           delete detail.dataset.animating;
         };
         answer.addEventListener("transitionend", finish);
+        requestAnimationFrame(() => {
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          answer.style.opacity = "1";
+          answer.style.transform = "translateY(0)";
+        });
       });
     });
   }
