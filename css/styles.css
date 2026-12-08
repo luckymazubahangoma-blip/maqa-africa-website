@@ -416,3 +416,11 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .faq-list details>p,.faq-list summary span:after{transition:none !important}
 }
+
+
+/* Fail-safe content visibility: animation is an enhancement, never a content dependency. */
+[data-reveal]{
+  opacity:1 !important;
+  transform:none !important;
+  visibility:visible !important;
+}
