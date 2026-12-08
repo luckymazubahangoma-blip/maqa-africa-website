@@ -102,6 +102,10 @@
       scaleX: 1, duration: 1.2, stagger: .2, ease: "power3.out",
       scrollTrigger: { trigger: ".spend-graphic", start: "top 78%", once: true }
     });
+    gsap.to(".kitwe-bar-track span", {
+      scaleX: 1, duration: 1.15, stagger: .16, ease: "power3.out",
+      scrollTrigger: { trigger: ".kitwe-bars", start: "top 80%", once: true }
+    });
     gsap.to(".hero-orbit-one", {
       rotation: 24, y: 45, ease: "none",
       scrollTrigger: { trigger: ".home-hero", start: "top top", end: "bottom top", scrub: 1 }
