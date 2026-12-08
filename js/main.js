@@ -74,7 +74,7 @@
   }
 
   function setupMotion() {
-    const revealItems = [...document.querySelectorAll("[data-reveal]")];
+    const revealItems = [...document.querySelectorAll("[data-reveal]")].filter(item => !item.closest(".faq-section"));
     if (!window.gsap || !window.ScrollTrigger || reducedMotion) {
       revealItems.forEach(item => item.classList.add("is-revealed"));
       return;
@@ -85,6 +85,24 @@
     gsap.from(".home-hero .hero-copy, .home-hero .hero-actions, .home-hero .hero-proof", {
       y: 22, autoAlpha: 0, duration: .8, stagger: .13, ease: "power2.out", delay: .45
     });
+
+    const faqIntro = document.querySelector(".faq-section .faq-intro");
+    const faqQuestions = gsap.utils.toArray(".faq-section .faq-list details");
+    if (faqIntro && faqQuestions.length) {
+      const faqTimeline = gsap.timeline({
+        scrollTrigger: { trigger: ".faq-section", start: "top 72%", once: true }
+      });
+      faqTimeline
+        .fromTo(faqIntro.querySelectorAll(".eyebrow, h2, > p, .text-link"),
+          { y: 24, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: .65, stagger: .12, ease: "power3.out" }
+        )
+        .fromTo(faqQuestions,
+          { x: 34, autoAlpha: 0 },
+          { x: 0, autoAlpha: 1, duration: .7, stagger: .11, ease: "power3.out" },
+          "-=.35"
+        );
+    }
     revealItems.forEach((item, index) => {
       gsap.fromTo(item,
         { y: 26, autoAlpha: 0 },
