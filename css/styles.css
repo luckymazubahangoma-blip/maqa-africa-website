@@ -352,3 +352,18 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .faq-list details{transition:none}
 }
+
+
+/* Slower, more deliberate FAQ answer reveal */
+.faq-list details>p{
+  transition:max-height .9s cubic-bezier(.16,1,.3,1),
+    opacity .65s ease,transform .75s cubic-bezier(.16,1,.3,1),
+    padding .65s ease !important;
+}
+.faq-list details[open]>p{padding-bottom:22px}
+.faq-list summary span:after{
+  transition:transform .5s cubic-bezier(.16,1,.3,1) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .faq-list details>p,.faq-list summary span:after{transition:none !important}
+}
