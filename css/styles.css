@@ -384,3 +384,35 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .faq-list details>p{transition:none !important}
 }
+
+
+/* Stable native FAQ accordion: answers remain in the layout and animate open/closed. */
+.faq-list details>p,
+.faq-list details:not([open])>p,
+.faq-list details[open]>p{
+  display:block !important;
+  box-sizing:border-box;
+  max-height:0 !important;
+  overflow:hidden !important;
+  opacity:0 !important;
+  transform:translateY(-5px);
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  margin:0;
+  transition:max-height .8s cubic-bezier(.22,1,.36,1),
+    opacity .45s ease,transform .65s cubic-bezier(.22,1,.36,1),
+    padding .5s ease !important;
+}
+.faq-list details[open]>p{
+  max-height:320px !important;
+  opacity:1 !important;
+  transform:translateY(0);
+  padding-bottom:22px !important;
+}
+.faq-list details>summary{position:relative;z-index:1}
+.faq-list summary span:after{
+  transition:transform .45s cubic-bezier(.22,1,.36,1) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .faq-list details>p,.faq-list summary span:after{transition:none !important}
+}
