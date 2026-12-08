@@ -337,3 +337,18 @@ html{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
   .faq-list details>p,.faq-list summary span{transition:none}
 }
+
+
+/* FAQ section interaction polish */
+.faq-list details{
+  transition:border-color .35s ease,background-color .35s ease;
+}
+.faq-list details:hover summary,
+.faq-list details:focus-within summary{color:#a9653e}
+.faq-list summary span{
+  transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .3s ease;
+}
+.faq-list details[open] summary span{background-color:#f0e4d9}
+@media(prefers-reduced-motion:reduce){
+  .faq-list details{transition:none}
+}
