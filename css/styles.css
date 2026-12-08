@@ -564,3 +564,28 @@ body.home-page main .kitwe-bar-track span {
  .about-values article { grid-template-columns:42px 1fr; gap:14px; }
  .about-boundary-list>div { grid-template-columns:1fr; gap:8px; }
 }
+
+
+/* ABOUT PAGE — expanded story, integrity, governance and founder profile */
+.about-story { background:#f1efe9; }
+.about-integrity { background:#fff; }
+.about-integrity-list { border-top:1px solid #dedbd4; }
+.about-integrity-list article { display:grid; grid-template-columns:64px minmax(0,1fr); gap:22px; padding:23px 0; border-bottom:1px solid #dedbd4; }
+.about-integrity-list article>span { color:#ad704b; font-size:11px; letter-spacing:.15em; padding-top:4px; }
+.about-integrity-list h3 { margin:0 0 7px; color:#17252b; font:700 18px/1.3 var(--display); }
+.about-integrity-list p { margin:0; max-width:760px; color:#657078; font-size:13px; line-height:1.8; }
+.about-governance { background:#f1efe9; }
+.about-founder { background:#fff; }
+.about-founder-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:9%; align-items:center; }
+.about-founder-mark { min-height:300px; padding:35px; background:linear-gradient(145deg,#101a20,#243941); color:#fff; display:flex; flex-direction:column; justify-content:space-between; }
+.about-founder-mark span { font:800 clamp(52px,8vw,90px)/1 var(--display); letter-spacing:-.08em; color:var(--copperLight); }
+.about-founder-mark small { font-size:9px; letter-spacing:.18em; color:#ffffff9c; }
+.about-founder h2 { margin:0; font:800 clamp(36px,5vw,56px)/1.08 var(--display); letter-spacing:-.055em; color:#17252b; }
+.about-founder-role { margin:9px 0 22px !important; color:#a9653e !important; font-weight:700; font-size:12px !important; }
+.about-founder-layout>div:last-child>p:not(.eyebrow) { color:#657078; font-size:13px; line-height:1.85; }
+.about-founder-note { margin-top:20px; padding-top:15px; border-top:1px solid #e3e1dc; font-size:11px !important; }
+@media(max-width:760px) {
+ .about-integrity-list article { grid-template-columns:36px minmax(0,1fr); gap:12px; padding:20px 0; }
+ .about-founder-layout { grid-template-columns:1fr; gap:28px; }
+ .about-founder-mark { min-height:190px; }
+}
