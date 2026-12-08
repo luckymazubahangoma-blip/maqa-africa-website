@@ -141,58 +141,76 @@
       });
     });
     const faqItems = document.querySelectorAll(".faq-list details");
-    const closeFaq = detail => {
-      if (!detail.open || detail.dataset.animating === "close") return;
-      const answer = detail.querySelector("summary + p");
-      if (!answer) { detail.open = false; return; }
-      detail.dataset.animating = "close";
-      // Start from a measured pixel height, then animate to zero on the next frame.
-      answer.style.maxHeight = answer.scrollHeight + "px";
-      answer.style.opacity = "1";
-      answer.style.transform = "translateY(0)";
-      void answer.offsetHeight;
-      requestAnimationFrame(() => {
-        answer.style.maxHeight = "0px";
-        answer.style.opacity = "0";
-        answer.style.transform = "translateY(-7px)";
-      });
-      const finish = event => {
-        if (event.propertyName !== "max-height") return;
-        answer.removeEventListener("transitionend", finish);
-        detail.open = false;
-        delete detail.dataset.animating;
-      };
-      answer.addEventListener("transitionend", finish);
-    };
     faqItems.forEach(detail => {
       const summary = detail.querySelector("summary");
       const answer = summary?.nextElementSibling;
       if (!summary || !answer) return;
-      answer.style.maxHeight = "0px";
-      answer.style.opacity = "0";
+
+      let answerAnimation;
       summary.addEventListener("click", event => {
         event.preventDefault();
-        if (detail.open) { closeFaq(detail); return; }
-        faqItems.forEach(other => { if (other !== detail) closeFaq(other); });
-        detail.open = true;
-        detail.dataset.animating = "open";
-        answer.style.maxHeight = "0px";
-        answer.style.opacity = "0";
-        answer.style.transform = "translateY(-7px)";
-        // Force the closed state to paint before applying the expanded height.
-        void answer.offsetHeight;
-        const finish = event => {
-          if (event.propertyName !== "max-height") return;
-          answer.removeEventListener("transitionend", finish);
-          answer.style.maxHeight = "none";
-          delete detail.dataset.animating;
-        };
-        answer.addEventListener("transitionend", finish);
-        requestAnimationFrame(() => {
-          answer.style.maxHeight = answer.scrollHeight + "px";
-          answer.style.opacity = "1";
-          answer.style.transform = "translateY(0)";
-        });
+        const isOpen = detail.open;
+
+        // Stop an in-progress animation cleanly before reversing direction.
+        if (answerAnimation) {
+          answerAnimation.cancel();
+          answerAnimation = null;
+        }
+
+        if (isOpen) {
+          const currentHeight = answer.getBoundingClientRect().height;
+          answer.style.overflow = "hidden";
+          answerAnimation = answer.animate(
+            [
+              { height: currentHeight + "px", opacity: 1, transform: "translateY(0)" },
+              { height: "0px", opacity: 0, transform: "translateY(-6px)" }
+            ],
+            { duration: 650, easing: "cubic-bezier(.22,1,.36,1)" }
+          );
+          answerAnimation.onfinish = () => {
+            detail.open = false;
+            answer.style.removeProperty("height");
+            answer.style.removeProperty("overflow");
+            answer.style.removeProperty("opacity");
+            answer.style.removeProperty("transform");
+            answerAnimation = null;
+          };
+        } else {
+          // Close any other open answer first; each answer animates independently.
+          faqItems.forEach(other => {
+            if (other !== detail && other.open) {
+              const otherAnswer = other.querySelector("summary + p");
+              other.open = false;
+              if (otherAnswer) {
+                otherAnswer.style.removeProperty("height");
+                otherAnswer.style.removeProperty("overflow");
+                otherAnswer.style.removeProperty("opacity");
+                otherAnswer.style.removeProperty("transform");
+              }
+            }
+          });
+          detail.open = true;
+          answer.style.overflow = "hidden";
+          answer.style.height = "0px";
+          answer.style.opacity = "0";
+          answer.style.transform = "translateY(-6px)";
+          // Measure after opening so the browser has the real content dimensions.
+          const targetHeight = answer.scrollHeight;
+          answerAnimation = answer.animate(
+            [
+              { height: "0px", opacity: 0, transform: "translateY(-6px)" },
+              { height: targetHeight + "px", opacity: 1, transform: "translateY(0)" }
+            ],
+            { duration: 720, easing: "cubic-bezier(.22,1,.36,1)" }
+          );
+          answerAnimation.onfinish = () => {
+            answer.style.removeProperty("height");
+            answer.style.removeProperty("overflow");
+            answer.style.removeProperty("opacity");
+            answer.style.removeProperty("transform");
+            answerAnimation = null;
+          };
+        }
       });
     });
   }
