@@ -181,3 +181,15 @@ html{scroll-behavior:auto}
  .spend-fill{transform:scaleX(1)}
  .quota-bar{transform:none}
 }
+
+/* Research evidence: Kitwe supplier participation */
+.kitwe-research{display:grid;grid-template-columns:.8fr 1fr;gap:9%;align-items:center;margin-top:70px;padding:38px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kitwe-research-heading h3{font:750 clamp(23px,3vw,34px)/1.18 var(--display);letter-spacing:-.045em;margin:14px 0}
+.kitwe-research-heading>p:last-child{font-size:13px;color:#657078;max-width:420px}
+.kitwe-bars{display:grid;gap:24px}
+.kitwe-bar-label{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:9px;font-size:12px}
+.kitwe-bar-label strong{font:800 18px var(--display);color:#a9653e;white-space:nowrap}
+.kitwe-bar-track{height:13px;border-radius:99px;background:#e4e1d9;overflow:hidden}
+.kitwe-bar-track span{display:block;width:var(--bar);height:100%;border-radius:99px;background:linear-gradient(90deg,#344a50,#a9653e);transform:scaleX(0);transform-origin:left}
+@media(max-width:800px){.kitwe-research{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){.kitwe-bar-track span{transform:scaleX(1)}}
