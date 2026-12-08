@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace the example domain with the approved production domain before launch. -->
-  <url><loc>https://maqa-africa.example/</loc></url>
-  <url><loc>https://maqa-africa.example/about.html</loc></url>
-  <url><loc>https://maqa-africa.example/for-mines-and-contractors.html</loc></url>
-  <url><loc>https://maqa-africa.example/for-suppliers.html</loc></url>
-  <url><loc>https://maqa-africa.example/how-it-works.html</loc></url>
-  <url><loc>https://maqa-africa.example/contact.html</loc></url>
-  <url><loc>https://maqa-africa.example/privacy.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/about.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/for-mines-and-contractors.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/for-suppliers.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/how-it-works.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/contact.html</loc></url>
+  <url><loc>https://luckymazubahangoma-blip.github.io/maqa-africa-website/privacy.html</loc></url>
 </urlset>
