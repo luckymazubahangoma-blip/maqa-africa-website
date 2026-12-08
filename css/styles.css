@@ -589,3 +589,94 @@ body.home-page main .kitwe-bar-track span {
  .about-founder-layout { grid-template-columns:1fr; gap:28px; }
  .about-founder-mark { min-height:190px; }
 }
+
+
+/* FOR MINES & CONTRACTORS PAGE */
+.buyer-page { background:var(--paper); }
+.buyer-hero { min-height:680px; padding:150px 0 82px; background:linear-gradient(105deg,#0c1718f5 0%,#0c1718db 58%,#0c17186b 100%),url("../images/hero.png") center/cover no-repeat; }
+.buyer-hero h1 { max-width:980px; font-size:clamp(46px,6.5vw,78px); }
+.buyer-hero h1 span { color:var(--copperLight); }
+.buyer-hero .page-hero-inner>p:not(.eyebrow) { max-width:690px; }
+.buyer-hero-note { display:flex; align-items:center; gap:13px; margin-top:48px; color:#ffffff8c; font-size:9px; letter-spacing:.18em; }
+.buyer-hero-note i { width:24px; height:1px; background:var(--copper); }
+.buyer-intro { background:#fff; }
+.buyer-answer { color:#17252b; font-size:17px; font-weight:600; line-height:1.75; }
+.buyer-reg-grid { display:grid; grid-template-columns:.82fr 1.18fr; gap:50px; margin-top:42px; }
+.buyer-target { padding:30px; background:#101a20; color:#fff; }
+.buyer-target>.eyebrow { color:var(--copperLight); }
+.buyer-target-number { font:800 clamp(54px,7vw,82px)/1 var(--display); letter-spacing:-.07em; margin:22px 0 12px; }
+.buyer-target-number span,.buyer-target-number small { color:var(--copperLight); font-size:.55em; }
+.buyer-target>p:not(.eyebrow) { color:#ffffffa8; font-size:13px; line-height:1.7; }
+.buyer-target-steps { margin-top:25px; border-top:1px solid #ffffff28; }
+.buyer-target-steps div { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid #ffffff28; }
+.buyer-target-steps span { color:#ffffffa8; font-size:12px; }
+.buyer-target-steps strong { color:var(--copperLight); font:700 16px var(--display); }
+.buyer-source { display:block; margin-top:17px; color:#ffffff70; font-size:10px; }
+.buyer-reg-list { border-top:1px solid #d8d5cc; }
+.buyer-reg-list article { display:grid; grid-template-columns:35px 1fr; gap:15px; padding:22px 0; border-bottom:1px solid #d8d5cc; }
+.buyer-reg-list article>span,.buyer-problem-list article>span,.buyer-service-list article>span { color:#ad704b; font-size:10px; letter-spacing:.14em; padding-top:4px; }
+.buyer-reg-list h3,.buyer-problem-list h3,.buyer-service-list h3 { margin:0 0 7px; color:#17252b; font:700 18px/1.35 var(--display); }
+.buyer-reg-list p,.buyer-problem-list p,.buyer-service-list p { margin:0; color:#657078; font-size:13px; line-height:1.8; }
+.buyer-law-note { display:flex; gap:13px; align-items:flex-start; margin-top:30px; padding:18px 20px; border-left:3px solid var(--copper); background:#fff; }
+.buyer-law-note svg { flex:0 0 18px; color:#a9653e; margin-top:3px; }
+.buyer-law-note p { margin:0; color:#5e686d; font-size:12px; line-height:1.7; }
+.buyer-last-reviewed,.buyer-category-note { margin:12px 0 0; color:#7b8588; font-size:10px; }
+.buyer-problem { background:#fff; }
+.buyer-problem-list { border-top:1px solid #e1ded7; }
+.buyer-problem-list article { display:grid; grid-template-columns:55px 1fr; gap:18px; padding:23px 0; border-bottom:1px solid #e1ded7; }
+.buyer-services .section-heading h2,.buyer-locas .section-heading h2 { color:#fff; }
+.buyer-services .section-heading>p,.buyer-locas .section-heading>p { color:#ffffff9e; }
+.buyer-service-list { border-top:1px solid #ffffff28; }
+.buyer-service-list article { display:grid; grid-template-columns:55px minmax(0,1fr) 160px; gap:18px; padding:25px 0; border-bottom:1px solid #ffffff28; }
+.buyer-service-list article>span { color:var(--copperLight); }
+.buyer-service-list h3 { color:#fff; font-size:20px; }
+.buyer-service-list p { color:#ffffff9e; max-width:740px; }
+.buyer-service-list small { color:#ffffff70; font-size:9px; letter-spacing:.14em; text-align:right; padding-top:5px; }
+.buyer-service-foot { padding-top:24px; }
+.text-link-light { color:var(--copperLight); }
+.buyer-category-table { margin-top:38px; border-top:1px solid #d7d4cd; }
+.buyer-category-row { display:grid; grid-template-columns:1.05fr 1.15fr 1.15fr; gap:24px; padding:22px 0; border-bottom:1px solid #d7d4cd; align-items:start; }
+.buyer-category-row strong { color:#17252b; font:700 15px/1.5 var(--display); }
+.buyer-category-row p { margin:0; color:#657078; font-size:12px; line-height:1.8; }
+.buyer-category-head { color:#9a6849; font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.buyer-example { background:#fff; }
+.buyer-brief-list { padding-left:18px; color:#59666c; font-size:13px; line-height:2; }
+.buyer-locas-grid { display:grid; grid-template-columns:1fr 1fr; border:1px solid #ffffff30; margin-top:38px; }
+.buyer-locas-grid>div { padding:30px; }
+.buyer-locas-grid>div+div { border-left:1px solid #ffffff30; background:#ffffff08; }
+.buyer-locas-label { color:var(--copperLight); font-size:9px; letter-spacing:.16em; }
+.buyer-locas-grid h3 { margin:12px 0 20px; color:#fff; font:800 30px var(--display); }
+.buyer-locas-grid p { color:#ffffffa6; font-size:13px; line-height:1.7; min-height:48px; }
+.buyer-locas-grid strong { display:block; margin-top:22px; color:#fff; font-size:13px; }
+.buyer-locas-note { color:#ffffff82; font-size:11px; line-height:1.7; max-width:780px; margin:18px 0 0; }
+.buyer-pilot { background:#fff; }
+.buyer-pilot-panel { display:grid; grid-template-columns:.7fr 1.3fr; gap:42px; align-items:center; padding:38px; background:#f1efe9; border-left:3px solid var(--copper); }
+.buyer-pilot-number { display:flex; flex-direction:column; gap:12px; }
+.buyer-pilot-number strong { color:#17252b; font:800 clamp(54px,7vw,82px)/1 var(--display); letter-spacing:-.07em; }
+.buyer-pilot-number span { max-width:190px; color:#68737a; font-size:12px; line-height:1.6; }
+.buyer-pilot-copy h3 { margin:0 0 10px; font:750 22px var(--display); }
+.buyer-pilot-copy p { margin:0 0 12px; color:#657078; font-size:13px; line-height:1.8; }
+.buyer-pilot-copy .buyer-commercial-note { padding-top:12px; border-top:1px solid #d7d4cd; font-size:11px; }
+.buyer-faq { background:#f1efe9; }
+.buyer-faq .faq-intro h2 { font:800 clamp(34px,4vw,48px)/1.1 var(--display); letter-spacing:-.05em; }
+.buyer-faq .faq-list details p { line-height:1.8; }
+.buyer-final-cta .final-cta-inner>p:not(.eyebrow) { max-width:600px; color:#ffffffa8; font-size:14px; line-height:1.8; margin:20px 0 28px; }
+@media(max-width:760px) {
+ .buyer-hero { min-height:650px; padding:142px 0 70px; background-position:58% center; }
+ .buyer-hero h1 { font-size:clamp(39px,10.5vw,58px); }
+ .buyer-hero-note { flex-wrap:wrap; gap:9px; font-size:8px; margin-top:34px; }
+ .buyer-reg-grid { grid-template-columns:1fr; gap:25px; }
+ .buyer-target { padding:25px 21px; }
+ .buyer-service-list article { grid-template-columns:34px minmax(0,1fr); gap:12px; }
+ .buyer-service-list small { grid-column:2; text-align:left; padding:0; }
+ .buyer-category-head { display:none; }
+ .buyer-category-row { grid-template-columns:1fr; gap:8px; padding:20px 0; }
+ .buyer-category-row strong { font-size:16px; }
+ .buyer-locas-grid { grid-template-columns:1fr; }
+ .buyer-locas-grid>div+div { border-left:0; border-top:1px solid #ffffff30; }
+ .buyer-locas-grid p { min-height:0; }
+ .buyer-pilot-panel { grid-template-columns:1fr; gap:24px; padding:25px 21px; }
+ .buyer-pilot-number { flex-direction:row; align-items:center; gap:18px; }
+ .buyer-pilot-number span { max-width:190px; }
+ .buyer-problem-list article { grid-template-columns:35px 1fr; gap:12px; }
+}
