@@ -5,8 +5,118 @@
   let lenis = null;
 
   // ---------------------------------------------------------------------------
-  // Motion styles. Injected here so every page gets them without HTML changes.
-  // Everything is decorative: content stays visible if any of this fails.
+  // Readability, spacing and FAQ fixes. Injected here so every page gets them
+  // without HTML changes. These apply to everyone, including reduced motion.
+  // ---------------------------------------------------------------------------
+  function injectFixStyles() {
+    const css = `
+/* ===== Readability: stronger light text on dark areas ===== */
+.hero-shade{background:linear-gradient(90deg,#0a1317f5,#0a1317e0 50%,#0a131785),linear-gradient(0deg,#0a131770,transparent 55%)!important}
+@media(max-width:720px){.hero-shade{background:linear-gradient(90deg,#0a1317f0,#0a1317cc),linear-gradient(0deg,#0a131770,transparent)!important}}
+.home-hero .hero-copy{color:#ffffffe6}
+.home-hero .hero-capabilities{color:#fffffff0!important;font-size:10px!important;text-shadow:0 1px 10px #0a1317}
+.hero-proof,.hero-side-note,.hero-footnote{color:#ffffffe0!important;text-shadow:0 1px 10px #0a1317}
+.home-hero .hero-method span{color:#ffffffb8}
+.page-hero-inner>p:not(.eyebrow),.contact-hero-inner>p:not(.eyebrow){color:#ffffffe8!important}
+.about-hero-meta,.buyer-hero-note,.supplier-hero-foot{color:#ffffffd6!important;text-shadow:0 1px 10px #0a1317}
+.section-heading-light>p,.buyer-services .section-heading>p,.buyer-locas .section-heading>p,.supplier-steps .section-heading>p{color:#ffffffd0!important}
+.regulation-fact p{color:#ffffffcc}
+.chart-unit,.table-heading>span{color:#ffffffc8}
+.quota-axis{color:#ffffffbb}
+.quota-period{color:#ffffffd0}
+.requirements-table td{color:#ffffffd4}
+.regulation-section .chart-source{color:#ffffffbc!important}
+.buyer-target>p:not(.eyebrow){color:#ffffffd6}
+.buyer-target-steps span{color:#ffffffd6}
+.buyer-source{color:#ffffffb8}
+.buyer-service-list p{color:#ffffffcc}
+.buyer-service-list small{color:#ffffffb8}
+.buyer-locas-grid p{color:#ffffffd0}
+.buyer-locas-note{color:#ffffffc0}
+.about-research-heading>p:last-child{color:#ffffffc8}
+.about-research-stats span{color:#ffffffd6}
+.about-research-note{color:#ffffffb8}
+.about-values p{color:#ffffffcc}
+.supplier-step-track p{color:#ffffffcc}
+.home-final-cta .final-cta-inner>p:not(.eyebrow){color:#ffffffd2}
+.footer-brand p{color:#ffffffc4}
+.footer-links a{color:#ffffffd6}
+.footer-bottom{color:#ffffffaa}
+
+/* ===== Readability: text that was too pale on light backgrounds ===== */
+.kitwe-research-section .chart-source,.evidence-section .chart-source,.spend-graphic .chart-source{color:#56626a!important}
+.chart-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.supplier-stat-source,.buyer-last-reviewed,.buyer-category-note{color:#56626a!important}
+.form-required-note,.form-honesty-note,.form-section-label small{color:#5f6b70}
+.contact-consent p{color:#58656a}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#7a8487}
+.spend-stat-label,.spend-stat>p{color:#56626a}
+.eyebrow:not(.eyebrow-light){color:#98582f}
+.text-link:not(.text-link-light){color:#98582f}
+
+/* ===== Spacing: tighter, more even rhythm ===== */
+.section-pad{padding-top:clamp(52px,6vw,72px);padding-bottom:clamp(52px,6vw,72px)}
+.home-intro{padding-bottom:36px}
+.section-heading{margin-bottom:34px}
+.page-hero,.about-hero,.buyer-hero,.supplier-hero{min-height:0!important;padding:150px 0 68px!important}
+.contact-hero{padding:150px 0 68px}
+.home-hero .hero-content{padding-bottom:84px}
+.hero-proof{margin-top:44px}
+.about-hero-meta,.buyer-hero-note,.supplier-hero-foot{margin-top:30px}
+.home-audience-line{margin-top:44px}
+.regulation-facts{margin:36px 0 48px}
+.regulation-table-wrap{padding-top:32px}
+.regulation-chart-wrap{padding:26px 0 30px}
+.evidence-layout{margin-top:34px}
+.kitwe-research{margin-top:0}
+.service-steps{margin:34px 0 28px}
+.assessment-note{margin-top:34px}
+.home-final-cta{padding:76px 0}
+.site-footer{padding:56px 0 20px}
+.footer-main{padding-bottom:40px}
+.contact-choice-card{min-height:0}
+.supplier-step-track{margin-top:30px}
+.supplier-category-focus{margin-top:30px}
+.supplier-stat-strip{margin-top:30px}
+.buyer-reg-grid{margin-top:32px}
+.buyer-locas-grid{margin-top:28px}
+.buyer-pilot-panel{padding:30px}
+.about-research{margin-top:38px}
+.about-founder-mark{min-height:240px}
+.how-page .integrity-section:has(>.assessment-note:only-child){padding-top:0;padding-bottom:44px}
+.how-page .integrity-section:has(>.assessment-note:only-child) .assessment-note{margin-top:0}
+@media(max-width:720px){
+  .page-hero,.about-hero,.buyer-hero,.supplier-hero{padding:124px 0 52px!important}
+  .contact-hero{padding:122px 0 52px}
+  .home-hero{min-height:min(640px,92svh)}
+  .home-hero .hero-content{padding-top:112px;padding-bottom:56px}
+  .hero-proof{margin-top:32px}
+  .home-final-cta{padding:60px 0}
+  .site-footer{padding:44px 0 18px}
+}
+
+/* ===== FAQ: one clean accordion. JavaScript animates the height. ===== */
+html body .faq-list details[open]>p,
+html body .faq-list details:not([open])>p,
+body.home-page .faq-list details[open]>p,
+body.home-page .faq-list details:not([open])>p{
+  display:block!important;max-height:none!important;overflow:visible!important;
+  opacity:1!important;transform:none!important;margin:0!important;
+  padding:0 35px 22px 0!important;transition:none!important;
+}
+.faq-list details.is-closing[open] summary span:after,
+.contact-faq-list details.is-closing[open] summary span:after{transform:rotate(90deg)!important}
+`;
+    const style = document.createElement("style");
+    style.id = "maqa-fixes";
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+  injectFixStyles();
+
+  // ---------------------------------------------------------------------------
+  // Motion styles. Everything here is decorative: content stays visible if any
+  // of it fails.
   // ---------------------------------------------------------------------------
   function injectMotionStyles() {
     if (reducedMotion) return;
@@ -149,6 +259,50 @@
     }
   }
 
+  // FAQ accordion: animates the height of each <details> open and closed.
+  // Works with the native element, so keyboard and screen readers behave normally.
+  function setupAccordions() {
+    if (reducedMotion || !Element.prototype.animate) return;
+    document.querySelectorAll(".faq-list details, .contact-faq-list details").forEach(details => {
+      const summary = details.querySelector("summary");
+      if (!summary) return;
+      let animation = null;
+      let targetOpen = details.open;
+      summary.addEventListener("click", event => {
+        event.preventDefault();
+        const start = details.offsetHeight;
+        if (animation) {
+          animation.cancel();
+          animation = null;
+        }
+        targetOpen = !targetOpen;
+        let end;
+        if (targetOpen) {
+          details.classList.remove("is-closing");
+          details.open = true;
+          end = details.offsetHeight;
+        } else {
+          details.classList.add("is-closing");
+          end = summary.offsetHeight + (details.offsetHeight - details.clientHeight);
+        }
+        details.style.overflow = "hidden";
+        const current = details.animate(
+          { height: [start + "px", end + "px"] },
+          { duration: targetOpen ? 520 : 420, easing: "cubic-bezier(.22,1,.36,1)" }
+        );
+        animation = current;
+        current.onfinish = () => {
+          if (animation !== current) return;
+          animation = null;
+          if (!targetOpen) details.open = false;
+          details.classList.remove("is-closing");
+          details.style.overflow = "";
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        };
+      });
+    });
+  }
+
   // Splits text into masked words so a headline can rise into place.
   // Keeps nested elements (such as coloured spans and line breaks) intact.
   function splitWords(el) {
@@ -284,17 +438,10 @@
       });
 
       const faqIntro = document.querySelector(".faq-section .faq-intro");
-      const faqQuestions = gsap.utils.toArray(".faq-section .faq-list details");
       if (faqIntro) {
         gsap.from(faqIntro.children, {
           y: 16, duration: 0.8, stagger: 0.1, ease: "expo.out",
           scrollTrigger: { trigger: faqIntro, start: "top 88%", once: true }
-        });
-      }
-      if (faqQuestions.length) {
-        gsap.from(faqQuestions, {
-          x: 16, duration: 0.8, stagger: 0.08, ease: "expo.out",
-          scrollTrigger: { trigger: ".faq-list", start: "top 88%", once: true }
         });
       }
 
@@ -325,7 +472,6 @@
         if (feedback) feedback.textContent = "Preview only: your information has not been sent or stored. The secure submission service will be connected before launch.";
       });
     });
-    // FAQ disclosure uses native <details>/<summary>; CSS provides the visual transition.
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
@@ -335,6 +481,7 @@
       console.error("MAQA page initialisation:", error);
     }
     setupInteractions();
+    setupAccordions();
     setupSmoothScroll();
     setupMotion();
     renderIcons();
